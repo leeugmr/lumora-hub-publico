@@ -1,0 +1,401 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Lumora HUB: tokens do design system "Lumora" (claude.ai, sincronizado em 2026-11-15).
+   Partes de papel mudam no modo escuro; seções ink são fixas. */
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme inline {
+  --font-sans: var(--font-hanken), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-hanken), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Papel (tema claro/escuro) */
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-raised: var(--surface-raised);
+  --color-fg: var(--text);
+  --color-fg-muted: var(--text-muted);
+  --color-fg-subtle: var(--text-subtle);
+  --color-accent-text: var(--accent-text);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-focus: var(--focus);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+
+  /* Fixas */
+  --color-ink: #070e18;
+  --color-ink-raised: #0f1d2e;
+  --color-navy: #142b45;
+  --color-lime: #b0f500;
+  --color-lime-glow: #c6ff3a;
+  --color-lime-deep: #8fc400;
+  --color-on-ink: #f2f6fa;
+  --color-fog: #a9b8c9;
+  --color-fog-dim: #6f8399;
+
+  /* shadcn */
+  --color-background: var(--surface);
+  --color-foreground: var(--text);
+  --color-card: var(--surface-raised);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface-raised);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--action);
+  --color-primary-foreground: var(--on-action);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: #b0f500;
+  --color-accent-foreground: #142b45;
+  --color-destructive: var(--danger);
+  --color-border: var(--line);
+  --color-input: var(--line-strong);
+  --color-ring: var(--focus);
+
+  --radius-pill: 999px;
+  --radius-panel: 26px;
+  --radius-card: 18px;
+  --radius-field: 14px;
+  --radius-sm: 10px;
+  --radius-xs: 2px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+
+  --shadow-cta: var(--shadow-cta);
+  --shadow-card: var(--shadow-card);
+  --shadow-glow-lime: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 0 40px rgba(176, 245, 0, 0.22);
+
+  --ease-lumora: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+  --surface: #edf1f6;
+  --surface-2: #e4eaf1;
+  --surface-raised: #ffffff;
+  --text: #142b45;
+  --text-muted: #4d5b6b;
+  --text-subtle: #626e7b;
+  --accent-text: #527800;
+  --line: rgba(20, 43, 69, 0.12);
+  --line-strong: rgba(20, 43, 69, 0.24);
+  --action: #142b45;
+  --on-action: #ffffff;
+  --focus: #142b45;
+  --warn: #8a5a00;
+  --danger: #b4321f;
+  --shadow-cta: 0 14px 30px -16px rgba(20, 43, 69, 0.7);
+  --shadow-card: 0 12px 30px -12px rgba(20, 43, 69, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface: #0c1624;
+    --surface-2: #111e30;
+    --surface-raised: #111e30;
+    --text: #eef3f8;
+    --text-muted: #a9b8c9;
+    --text-subtle: #7d8da0;
+    --accent-text: #c6ff3a;
+    --line: rgba(214, 228, 243, 0.1);
+    --line-strong: rgba(214, 228, 243, 0.2);
+    --action: #ffffff;
+    --on-action: #070e18;
+    --focus: #c6ff3a;
+    --warn: #f3c969;
+    --danger: #ff8f7d;
+    --shadow-cta: 0 14px 30px -16px rgba(0, 0, 0, 0.8);
+    --shadow-card: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-surface text-fg;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--text);
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .on-ink :focus-visible {
+    outline-color: #c6ff3a;
+  }
+  ::selection {
+    background: rgba(176, 245, 0, 0.35);
+  }
+}
+
+/* Margem lateral fluida do design system */
+@utility gutter {
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+/* O módulo: quadrado com curva grande num canto e média no oposto. */
+.module {
+  border-radius: 5% 49% 4.5% 29% / 5% 49% 4.5% 29%;
+}
+
+/* Kicker: rótulo em maiúsculas com o módulo como marcador. */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.kicker::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  background: #8fc400;
+  border-radius: 5% 49% 4.5% 29% / 5% 49% 4.5% 29%;
+}
+.on-ink .kicker {
+  color: #a9b8c9;
+}
+.on-ink .kicker::before {
+  background: #b0f500;
+}
+
+/* Trilho de encaixe */
+@keyframes encaixe {
+  0% {
+    transform: translateY(-6px) scale(0.9);
+    opacity: 0.4;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.module-done {
+  animation: encaixe 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Carregando (HubLoader): trilhas se desenham, nós acendem, módulo brilha. Ciclo de 1,8s. */
+.hub-loader {
+  overflow: visible;
+}
+.hub-loader .hl-trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hl-trace 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.hub-loader .hl-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: hl-node 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+.hub-loader .hl-2 {
+  animation-delay: 0.15s;
+}
+.hub-loader .hl-mod {
+  animation: hl-mod 1.8s ease-in-out infinite;
+}
+@keyframes hl-trace {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  35%,
+  78% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes hl-node {
+  0%,
+  28% {
+    transform: scale(0);
+  }
+  45%,
+  80% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+@keyframes hl-mod {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(176, 245, 0, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 6px rgba(176, 245, 0, 0.65));
+  }
+}
+@keyframes hl-calm {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Seta do botão de ação: gira -45° e avança 3px no hover */
+.go-arrow {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-action:hover .go-arrow {
+  transform: translateX(3px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module-done {
+    animation: none;
+  }
+  .hub-loader .hl-trace,
+  .hub-loader .hl-node {
+    animation: none;
+    stroke-dashoffset: 0;
+    transform: none;
+  }
+  .hub-loader .hl-mod {
+    animation: hl-calm 1.8s ease-in-out infinite;
+  }
+  .go-arrow {
+    transition: none;
+  }
+  .btn-action:hover .go-arrow {
+    transform: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237d8da0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.25rem;
+}
+
+/* Campo com erro (form-hints.ts): contorno coral no lugar do balão do navegador. */
+:is(input, select, textarea, button)[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+/* ---------- Controles no padrão Lumora (no lugar do visual do navegador) ---------- */
+
+/* Barra de rolagem: fina, arredondada, na cor das linhas. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--line-strong);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-subtle);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+/* Caixa de marcar: quadrado arredondado, lima quando marcada. */
+input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  cursor: pointer;
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+input[type="checkbox"]:checked {
+  background: #b0f500 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23142b45' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 14px no-repeat;
+  box-shadow: none;
+}
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Campo numérico sem as setinhas do navegador. */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  appearance: textfield;
+}
+
+/* Dica flutuante (tooltips.ts). */
+.lumora-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  max-width: 260px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #070e18;
+  color: #f2f6fa;
+  font: 500 13px/1.35 var(--font-sans);
+  box-shadow: 0 10px 30px -10px rgba(7, 14, 24, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.lumora-tip[data-show] {
+  opacity: 1;
+}
+
+/* Durante o arrastar de posts (conteudo/page.tsx): sem seleção de texto, cursor de arrastar. */
+body.lumora-dragging,
+body.lumora-dragging * {
+  user-select: none !important;
+  cursor: grabbing !important;
+}
